@@ -1,87 +1,13 @@
-import time, pygame, math, random
+import time, math
+from lib.Ball import Ball
 from config.config import *
+from lib.definitions import *
+
+
 
 pygame.init()
 
-def scale_surface(surface, new_size):
-    return pygame.transform.scale(surface, new_size)
-
-class Ball:
-    def __init__(self, screen, radius=5, padding=3, x=width / 2, y=height / 2, dx=0, dy=0):
-        self.x, self.y = x, y
-        self.dx, self.dy = dx, dy
-        self.screen = screen
-        self.padding = padding
-        self.radius = radius
-
-    def moveCalc(self):
-        self.x += self.dx
-        self.y += self.dy
-        if keys[pygame.K_SPACE] == True:
-            self.dx += -gx
-            self.dy += -gy
-        else:
-            self.dx += gx
-            self.dy += gy
-
-        if self.x <= 0 + windowpad:
-            self.x = self.radius + windowpad
-            self.dx *= 0.9
-        elif self.x >= width - windowpad:
-            self.x = width - self.radius - windowpad
-            self.dx *= 0.9
-
-        if self.y <= 0 + windowpad:
-            self.y = self.radius + windowpad
-            self.dy *= 0.9
-        elif self.y >= height - windowpad:
-            self.y = height - self.radius - windowpad
-            self.dy *= 0.9
-
-        for i in range(len(balls)):
-            self.collision(balls[i])
-
-    def collision(self,b2):
-        if self != b2:
-            if math.dist((self.x, self.y), (b2.x, b2.y)) <= self.radius + b2.radius:
-                self.dx, self.dy, b2.dx, b2.dy = b2.dx * 0.9, b2.dy * 0.9, self.dx * 0.9, self.dy * 0.9
-                dx, dy = b2.x - self.x, b2.y - self.y
-                distance = math.dist((self.x, self.y), (b2.x, b2.y))
-                overlap = self.radius + b2.radius - distance
-
-                if distance == 0:
-                    dx = dy = distance = 0.1
-
-                nx, ny = dx / distance, dy / distance
-                correction = overlap / 2
-
-                self.x -= correction * nx
-                self.y -= correction * ny
-                b2.x += correction * nx
-                b2.y += correction * ny
-
-            else:
-                return
-
-        else:
-            return
-
-
-    def drawBall(self):
-        pygame.draw.circle(self.screen, col, (int(self.x), int(self.y)), self.radius + self.padding)
-
-balls = [
-    Ball(
-        screen,
-        dx=random.uniform(-1, 1),
-        dy=random.uniform(-1, 1),
-        x=random.randint(0, width),
-        y=random.randint(0, height),
-        radius=rad,
-        padding = pad
-    )
-    for _ in range(bcount)
-    ]
+balls = create_ball(bcount)
 
 while True:
     time.sleep(1/framerate)
@@ -128,7 +54,7 @@ while True:
 
     screen.fill(bgcol)
     for ball in balls:
-        ball.moveCalc()
+        ball.moveCalc(keys, gx, gy, balls)
         ball.drawBall()
 
     if screentoggle == True:
