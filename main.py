@@ -1,9 +1,6 @@
-import time, math
-from lib.Ball import Ball
+import time
 from config.config import *
 from lib.definitions import *
-
-
 
 pygame.init()
 

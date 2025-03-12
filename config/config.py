@@ -21,6 +21,7 @@ bgcol = (0,0,0)
 rad = 12
 pad = 7
 bcount = 100
+bounce = 0.9
 
 # Controls
 movestrength = 14
