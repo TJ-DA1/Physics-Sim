@@ -1,4 +1,4 @@
-import time, sys, pygame, math, random
+import time, pygame, math, random
 from config.config import *
 
 pygame.init()
@@ -50,7 +50,7 @@ class Ball:
                 overlap = self.radius + b2.radius - distance
 
                 if distance == 0:
-                    dx = dy = distance = 1
+                    dx = dy = distance = 0.1
 
                 nx, ny = dx / distance, dy / distance
                 correction = overlap / 2
@@ -131,7 +131,8 @@ while True:
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            sys.exit()
+            pygame.quit()
+            raise SystemExit
 
     screen.fill(bgcol)
     for ball in balls:
