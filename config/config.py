@@ -24,9 +24,3 @@ bcount = 100
 
 # Controls
 movestrength = 14
-movement = {
-        pygame.K_w: (0, -movestrength),
-        pygame.K_s: (0, movestrength),
-        pygame.K_a: (-movestrength, 0),
-        pygame.K_d: (movestrength, 0),
-    }

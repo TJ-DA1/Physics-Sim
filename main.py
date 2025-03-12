@@ -17,7 +17,7 @@ class Ball:
     def moveCalc(self):
         self.x += self.dx
         self.y += self.dy
-        if flip == True:
+        if keys[pygame.K_SPACE] == True:
             self.dx += -gx
             self.dy += -gy
         else:
@@ -26,7 +26,7 @@ class Ball:
 
         if self.x <= 0 + windowpad:
             self.x = self.radius + windowpad
-            self.dx *=0.9
+            self.dx *= 0.9
         elif self.x >= width - windowpad:
             self.x = width - self.radius - windowpad
             self.dx *= 0.9
@@ -94,16 +94,8 @@ while True:
     keys = pygame.key.get_pressed()
 
     for i in balls:
-        for key, (a,b) in movement.items():
-            if keys[key]:
-                i.dx += a
-                i.dy += b
-
-
-    if keys[pygame.K_SPACE]:
-        flip = True
-    else:
-        flip = False
+        i.dx += movestrength * (keys[pygame.K_d] - keys[pygame.K_a])
+        i.dy += movestrength * (keys[pygame.K_s] - keys[pygame.K_w])
 
     if keys[pygame.K_t]:
         if again == True:
