@@ -2,12 +2,11 @@ from config.config import *
 import math
 
 class Ball:
-    def __init__(self, radius=5, padding=3, x=width / 2, y=height / 2, dx=0, dy=0, bounciness = 0.9):
+    def __init__(self, radius=5, padding=3, x=width / 2, y=height / 2, dx=0, dy=0):
         self.x, self.y = x, y
         self.dx, self.dy = dx, dy
         self.padding = padding
         self.radius = radius
-        self.bounciness = bounciness
 
     def moveCalc(self, keys, gx, gy, balls):
         self.x += self.dx
@@ -34,12 +33,11 @@ class Ball:
             self.dy *= -0.1
 
         for i in range(len(balls)):
-            self.collision(balls[i],gx,gy)
+            self.collision(balls[i])
 
-    def collision(self,b2,gx,gy):
+    def collision(self,b2):
         if self != b2:
             if math.dist((self.x, self.y), (b2.x, b2.y)) <= self.radius + b2.radius:
-                self.dx, self.dy, b2.dx, b2.dy = b2.dx * self.bounciness, b2.dy * self.bounciness, self.dx * self.bounciness, self.dy * self.bounciness
                 dx, dy = b2.x - self.x, b2.y - self.y
                 distance = math.dist((self.x, self.y), (b2.x, b2.y))
                 overlap = self.radius + b2.radius - distance

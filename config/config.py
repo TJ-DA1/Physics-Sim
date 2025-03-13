@@ -4,12 +4,12 @@ import pygame
 wsize = width, height = 500, 500
 scalesize = 30, 30
 windowpad = 0
-framerate = 60
+framerate = 120
 screentoggle = True
 screen = pygame.display.set_mode(wsize, flags=pygame.SCALED, vsync=1)
 
 # Gravity
-gmag = 10
+gmag = 3
 degrees = 90
 spinvel = 0
 
@@ -21,7 +21,6 @@ bgcol = (0,0,0)
 rad = 12
 pad = 7
 bcount = 100
-bounce = 0.9
 
 # Controls
 movestrength = 14
