@@ -50,7 +50,6 @@ while True:
     for i in range(len(balls)):
         for j in range(i + 1, len(balls)):
             if collide_check(balls[i], balls[j]):
-                pass
                 collision_handle(balls[i], balls[j])
 
         balls[i].movecalc(keys, gx, gy, balls)
