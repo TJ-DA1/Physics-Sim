@@ -6,6 +6,7 @@ from lib.definitions import *
 pygame.init()
 
 balls = create_ball(Ball, bcount)
+padtemp = balls[0].padding
 
 while True:
     time.sleep(1/framerate)
@@ -19,19 +20,26 @@ while True:
         i.dy += movestrength * (keys[pygame.K_s] - keys[pygame.K_w])
 
     if keys[pygame.K_UP] or keys[pygame.K_DOWN]:
-        if againu == True:
+        if againpix == True:
             scalesize = (scalesize[0] + 10, scalesize[1] + 10) if keys[pygame.K_UP] else (scalesize[0] - 10, scalesize[1] - 10)
             scalesize = (10,10) if scalesize == (0,0) else scalesize
-        againu = False
+        againupix = False
     elif not (keys[pygame.K_UP] or keys[pygame.K_DOWN]):
-        againu = True
+        againpix  = True
 
     if keys[pygame.K_t]:
-        if again == True:
+        if againflip == True:
             screentoggle = not screentoggle
-            again = False
+            againflip = False
     else:
-        again = True
+        againflip = True
+
+    if keys[pygame.K_p]:
+        if againpad == True:
+            padtoggle = not padtoggle
+            againpad = False
+    else:
+        againpad = True
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT or keys[pygame.K_ESCAPE]:
@@ -42,9 +50,14 @@ while True:
     for i in range(len(balls)):
         for j in range(i + 1, len(balls)):
             if collide_check(balls[i], balls[j]):
+                pass
                 collision_handle(balls[i], balls[j])
 
         balls[i].movecalc(keys, gx, gy, balls)
+        if padtoggle:
+            balls[i].padding = padtemp
+        else:
+            balls[i].padding = 0
         balls[i].drawball()
 
     if screentoggle == True:

@@ -1,7 +1,7 @@
 import pygame
 
 # Render window
-wsize = width, height = 500, 500
+wsize = width, height = 250, 250
 scalesize = 30, 30
 windowpad = 0
 framerate = 60
@@ -18,10 +18,11 @@ col = (255,255,255)
 bgcol = (0,0,0)
 
 # Balls
-rad = 12
-pad = 0
+rad = 6
+pad = 4
+padtoggle = True
 bounciness = 0.8
 bcount = 100
 
 # Controls
-movestrength = 4
+movestrength = 8

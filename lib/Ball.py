@@ -19,17 +19,17 @@ class Ball:
 
         if self.x <= self.radius + windowpad:
             self.x = self.radius + windowpad + 2
-            self.dx *= -bounciness
+            self.dx *= -bounciness * 0.5
         elif self.x >= width - self.radius - windowpad:
             self.x = width - self.radius - windowpad - 2
-            self.dx *= -bounciness
+            self.dx *= -bounciness * 0.5
 
         if self.y <= self.radius + windowpad:
             self.y = self.radius + windowpad + 2
-            self.dy *= -bounciness
+            self.dy *= -bounciness * 0.5
         elif self.y >= height - self.radius - windowpad:
             self.y = height - self.radius - windowpad - 2
-            self.dy *= -bounciness
+            self.dy *= -bounciness * 0.5
 
         for i in balls:
             if collide_check(self, i):
