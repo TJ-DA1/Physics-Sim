@@ -1,23 +1,21 @@
 import time
+from lib.Ball import *
 from config.config import *
 from lib.definitions import *
 
 pygame.init()
 
-balls = create_ball(bcount)
+balls = create_ball(Ball, bcount)
 
 while True:
     time.sleep(1/framerate)
 
-    gy, gx = gmag * math.sin(math.radians(degrees)), gmag * math.cos(math.radians(degrees))
-    degrees += spinvel
-    if degrees > 360:
-        degrees %= 360
+    gx, gy = gravityxy(gmag, degrees)
 
     keys = pygame.key.get_pressed()
 
     for i in balls:
-        i.x += 1.5 * movestrength * (keys[pygame.K_d] - keys[pygame.K_a])
+        i.dx += movestrength * (keys[pygame.K_d] - keys[pygame.K_a])
         i.dy += movestrength * (keys[pygame.K_s] - keys[pygame.K_w])
 
     if keys[pygame.K_t]:
@@ -50,12 +48,13 @@ while True:
             raise SystemExit
 
     screen.fill(bgcol)
-    for ball in balls:
-        for ball2 in balls:
-            if collide_check(ball,ball2):
-                collision_handle(ball,ball2)
-        ball.moveCalc(keys, gx, gy, balls)
-        ball.drawBall()
+    for i in range(len(balls)):
+        for j in range(i + 1, len(balls)):
+            if collide_check(balls[i], balls[j]):
+                collision_handle(balls[i], balls[j], overlapcheck = False)
+    for i in balls:
+        i.moveCalc(keys, gx, gy, balls)
+        i.drawBall()
 
     if screentoggle == True:
         small_screen = scale_surface(screen, (scalesize))

@@ -1,4 +1,4 @@
-from config.config import *
+from lib.definitions import *
 import math
 
 class Ball:
@@ -19,46 +19,22 @@ class Ball:
             self.dy += gy
 
         if self.x <= self.radius + windowpad:
-            self.x = self.radius + windowpad + 1
-            self.dx *= -0.1
+            self.x = self.radius + windowpad + 2
+            self.dx *= -bounciness
         elif self.x >= width - self.radius - windowpad:
-            self.x = width - self.radius - windowpad - 1
-            self.dx *= -0.1
+            self.x = width - self.radius - windowpad - 2
+            self.dx *= -bounciness
 
         if self.y <= self.radius + windowpad:
-            self.y = self.radius + windowpad + 1
-            self.dy *= -0.1
+            self.y = self.radius + windowpad + 2
+            self.dy *= -bounciness
         elif self.y >= height - self.radius - windowpad:
-            self.y = height - self.radius - windowpad - 1
-            self.dy *= -0.1
+            self.y = height - self.radius - windowpad - 2
+            self.dy *= -bounciness
 
-        for i in range(len(balls)):
-            self.collision(balls[i])
-
-    def collision(self,b2):
-        if self != b2:
-            if math.dist((self.x, self.y), (b2.x, b2.y)) <= self.radius + b2.radius:
-                dx, dy = b2.x - self.x, b2.y - self.y
-                distance = math.dist((self.x, self.y), (b2.x, b2.y))
-                overlap = self.radius + b2.radius - distance
-
-                if distance == 0:
-                    dx = dy = distance = 0.1
-
-                nx, ny = dx / distance, dy / distance
-                correction = overlap / 2
-
-                self.x -= correction * nx
-                self.y -= correction * ny
-                b2.x += correction * nx
-                b2.y += correction * ny
-
-            else:
-                return
-
-        else:
-            return
-
+        for i in balls:
+            if collide_check(self, i):
+                collision_handle(self, i, overlapcheck = True)
 
     def drawBall(self):
         pygame.draw.circle(screen, col, (int(self.x), int(self.y)), self.radius + self.padding)
