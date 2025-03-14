@@ -1,6 +1,6 @@
 import time
-from lib.Ball import *
 from config.config import *
+from lib.Ball import *
 from lib.definitions import *
 
 pygame.init()
@@ -10,7 +10,7 @@ balls = create_ball(Ball, bcount)
 while True:
     time.sleep(1/framerate)
 
-    gx, gy = gravityxy(gmag, degrees)
+    gx, gy = gravity_xy(gmag, degrees)
 
     keys = pygame.key.get_pressed()
 
@@ -18,32 +18,23 @@ while True:
         i.dx += movestrength * (keys[pygame.K_d] - keys[pygame.K_a])
         i.dy += movestrength * (keys[pygame.K_s] - keys[pygame.K_w])
 
+    if keys[pygame.K_UP] or keys[pygame.K_DOWN]:
+        if againu == True:
+            scalesize = (scalesize[0] + 10, scalesize[1] + 10) if keys[pygame.K_UP] else (scalesize[0] - 10, scalesize[1] - 10)
+            scalesize = (10,10) if scalesize == (0,0) else scalesize
+        againu = False
+    elif not (keys[pygame.K_UP] or keys[pygame.K_DOWN]):
+        againu = True
+
     if keys[pygame.K_t]:
         if again == True:
             screentoggle = not screentoggle
-        again = False
-    if not keys[pygame.K_t]:
+            again = False
+    else:
         again = True
 
-    if keys[pygame.K_UP]:
-        if againu == True:
-            scalesize = (scalesize[0] + 10, scalesize[1] + 10)
-        againu = False
-    elif not keys[pygame.K_UP]:
-        againu = True
-
-    if keys[pygame.K_DOWN]:
-        if againd == True:
-            if scalesize == (0,0):
-                pass
-            else:
-                scalesize = (scalesize[0] - 10, scalesize[1] - 10)
-        againd = False
-    elif not keys[pygame.K_DOWN]:
-        againd = True
-
     for event in pygame.event.get():
-        if event.type == pygame.QUIT:
+        if event.type == pygame.QUIT or keys[pygame.K_ESCAPE]:
             pygame.quit()
             raise SystemExit
 
@@ -51,14 +42,14 @@ while True:
     for i in range(len(balls)):
         for j in range(i + 1, len(balls)):
             if collide_check(balls[i], balls[j]):
-                collision_handle(balls[i], balls[j], overlapcheck = False)
-    for i in balls:
-        i.moveCalc(keys, gx, gy, balls)
-        i.drawBall()
+                collision_handle(balls[i], balls[j])
+
+        balls[i].movecalc(keys, gx, gy, balls)
+        balls[i].drawball()
 
     if screentoggle == True:
-        small_screen = scale_surface(screen, (scalesize))
-        pixelated_screen = scale_surface(small_screen, wsize)
+        small_screen = pygame.transform.scale(screen, scalesize)
+        pixelated_screen = pygame.transform.scale(small_screen, wsize)
         screen.blit(pixelated_screen, (0, 0))
     else:
         screen.blit(screen,(0,0))

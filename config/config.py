@@ -19,9 +19,9 @@ bgcol = (0,0,0)
 
 # Balls
 rad = 12
-pad = 7
+pad = 0
 bounciness = 0.8
 bcount = 100
 
 # Controls
-movestrength = 14
+movestrength = 4

@@ -1,5 +1,4 @@
 from lib.definitions import *
-import math
 
 class Ball:
     def __init__(self, radius=5, padding=3, x=width / 2, y=height / 2, dx=0, dy=0):
@@ -8,7 +7,7 @@ class Ball:
         self.padding = padding
         self.radius = radius
 
-    def moveCalc(self, keys, gx, gy, balls):
+    def movecalc(self, keys, gx, gy, balls):
         self.x += self.dx
         self.y += self.dy
         if keys[pygame.K_SPACE]:
@@ -34,7 +33,7 @@ class Ball:
 
         for i in balls:
             if collide_check(self, i):
-                collision_handle(self, i, overlapcheck = True)
+                collision_handle(self, i)
 
-    def drawBall(self):
+    def drawball(self):
         pygame.draw.circle(screen, col, (int(self.x), int(self.y)), self.radius + self.padding)
