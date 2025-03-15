@@ -11,9 +11,15 @@ padtemp = balls[0].padding
 while True:
     time.sleep(1/framerate)
 
-    gx, gy = gravity_xy(gmag, degrees)
+    gy, gx = gmag * math.sin(math.radians(degrees)), gmag * math.cos(math.radians(degrees))
+    degrees += spinvel
+    if -360 > degrees > 360:
+        degrees %= 360
 
     keys = pygame.key.get_pressed()
+
+    if keys[pygame.K_g]:
+        gx, gy = 0,0
 
     controlx = keys[pygame.K_d] - keys[pygame.K_a]
     controly = keys[pygame.K_s] - keys[pygame.K_w]

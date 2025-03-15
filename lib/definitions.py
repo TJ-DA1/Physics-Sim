@@ -1,13 +1,6 @@
 from config.config import *
 import random, math
 
-def gravity_xy(magnitude, increment):
-    gy, gx = magnitude * math.sin(math.radians(increment)), magnitude * math.cos(math.radians(increment))
-    increment += spinvel
-    if -360 > increment > 360:
-        increment %= 360
-    return gx,gy
-
 def create_ball(obj, num):
     return [obj(
         dx=random.uniform(-10, 10),
