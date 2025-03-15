@@ -15,9 +15,12 @@ while True:
 
     keys = pygame.key.get_pressed()
 
-    for i in balls:
-        i.dx += movestrength * (keys[pygame.K_d] - keys[pygame.K_a])
-        i.dy += movestrength * (keys[pygame.K_s] - keys[pygame.K_w])
+    controlx = keys[pygame.K_d] - keys[pygame.K_a]
+    controly = keys[pygame.K_s] - keys[pygame.K_w]
+
+    if check_move(keys):
+        gx = controlx * gmag
+        gy = controly * gmag
 
     if keys[pygame.K_UP] or keys[pygame.K_DOWN]:
         if againpix == True:

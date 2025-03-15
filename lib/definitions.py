@@ -54,3 +54,9 @@ def collision_handle(b1, b2):
     b1.dy = (b1norm * math.sin(collangle)) + (b1tan * math.cos(collangle))
     b2.dx = (b2norm * math.cos(collangle)) - (b2tan * math.sin(collangle))
     b2.dy = (b2norm * math.sin(collangle)) + (b2tan * math.cos(collangle))
+
+def check_move(keylist):
+    if keylist[pygame.K_w] or keylist[pygame.K_a] or keylist[pygame.K_s] or keylist[pygame.K_d]:
+        return True
+    else:
+        return False

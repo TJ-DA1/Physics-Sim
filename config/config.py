@@ -23,6 +23,3 @@ pad = 4
 padtoggle = True
 bounciness = 0.8
 bcount = 100
-
-# Controls
-movestrength = 8
