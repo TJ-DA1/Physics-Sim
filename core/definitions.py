@@ -1,5 +1,5 @@
-from config.config import *
 import random, math
+from common import *
 
 def create_ball(obj, num):
     return [obj(
@@ -25,7 +25,7 @@ def collision_handle(b1, b2):
     overlap = b1.radius + b2.radius - distance
 
     if distance == 0:
-        dx = dy = distance = 0.1
+        diffx = diffy = distance = 0.1
 
     nx, ny = diffx / distance, diffy / distance
     correction = overlap / 2

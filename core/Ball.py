@@ -1,4 +1,4 @@
-from lib.definitions import *
+from .definitions import *
 
 class Ball:
     def __init__(self, radius=5, padding=3, x=width / 2, y=height / 2, dx=0, dy=0):

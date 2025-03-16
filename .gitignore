@@ -139,11 +139,11 @@ ENV/
 env.bak/
 venv.bak/
 
-# Spyder project settings
+# Spyder project common
 .spyderproject
 .spyproject
 
-# Rope project settings
+# Rope project common
 .ropeproject
 
 # mkdocs documentation
